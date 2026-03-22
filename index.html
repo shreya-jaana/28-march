@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Sarib</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,400;1,400&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            /* Vintage dark gradient background */
+            background: linear-gradient(135deg, #1a1614 0%, #2a221d 50%, #120f0d 100%);
+            color: #e8dcc7;
+            font-family: 'Cormorant Garamond', serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            text-align: center;
+            position: relative;
+        }
+
+        /* Subtle noise texture for that old-school aesthetic */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('https://www.transparenttextures.com/patterns/stardust.png');
+            opacity: 0.3;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Phase 1: The Button */
+        #intro-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: opacity 1.5s ease, transform 1.5s ease;
+            z-index: 10;
+        }
+
+        .envelope-btn {
+            background: transparent;
+            color: #e8dcc7;
+            border: 1px solid #e8dcc7;
+            padding: 18px 50px;
+            font-size: 1.4rem;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            cursor: pointer;
+            border-radius: 3px;
+            box-shadow: 0 0 20px rgba(232, 220, 199, 0.1);
+            transition: all 0.5s ease;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .envelope-btn:hover {
+            background: rgba(232, 220, 199, 0.1);
+            box-shadow: 0 0 30px rgba(232, 220, 199, 0.3);
+            transform: scale(1.02);
+        }
+
+        /* Phase 2: The Letter */
+        #letter-screen {
+            position: absolute;
+            width: 85%;
+            max-width: 900px;
+            max-height: 80vh;
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.95);
+            transition: opacity 2.5s ease, transform 2.5s ease;
+            text-align: left;
+            z-index: 10;
+            overflow-y: auto;
+            padding-right: 15px;
+        }
+
+        /* Custom scrollbar for the letter */
+        #letter-screen::-webkit-scrollbar {
+            width: 4px;
+        }
+        #letter-screen::-webkit-scrollbar-thumb {
+            background: #e8dcc7;
+            border-radius: 10px;
+        }
+
+        #typewriter-text {
+            font-size: 1.6rem;
+            line-height: 1.9;
+            color: #e8dcc7;
+            white-space: pre-wrap;
+            text-shadow: 0 0 10px rgba(232, 220, 199, 0.2);
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.6rem;
+            background-color: #e8dcc7;
+            animation: blink 1s infinite;
+            margin-left: 3px;
+            vertical-align: middle;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Phase 3: The Video Edit */
+        #video-screen {
+            position: absolute;
+            width: 100vw;
+            height: 100vh;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #000;
+            z-index: 20;
+        }
+
+        video {
+            max-width: 100%;
+            max-height: 100%;
+            outline: none;
+            box-shadow: 0 0 60px rgba(0,0,0,0.9);
+        }
+
+        /* Utility Classes */
+        .fade-out {
+            opacity: 0 !important;
+            transform: scale(1.05) !important;
+            pointer-events: none;
+        }
+
+        .fade-in {
+            opacity: 1 !important;
+            transform: scale(1) !important;
+            pointer-events: auto !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="intro-screen">
+        <button class="envelope-btn" onclick="startExperience()">For Sarib. Tap to open.</button>
+    </div>
+
+    <div id="letter-screen">
+        <div id="typewriter-text"></div><span class="cursor" id="cursor"></span>
+    </div>
+
+    <div id="video-screen">
+        <video id="editVideo" src="sarib.mp4" playsinline></video>
+    </div>
+
+    <script>
+        const loveLetter = `Before I show you how I see you, I need you to read how I feel about you.
+
+This past year has been a canvas of late-night calls, endless voice notes, and counting down the days. Even with the miles stretching between Delhi and Jammu, you have always felt right next to me. From our first shy conversations on Discord to laughing together on Instagram, to finally sharing our physical addresses... every single switch, every single day has led us to this beautiful first year together.
+
+I could study every detail of your face and still find something new to fall in love with. Your eyes are my absolute favorite poetry—they hold a depth and a warmth that makes the rest of the world completely fade away. I love the exact slope of your nose, the way it perfectly shapes your profile. I love the way your face completely lights up when you smile; it is genuinely my favorite view in the entire world. 
+
+Like a painting I could admire forever, every feature, every little expression you make... to me, it is an absolute masterpiece. 
+
+Happy First Anniversary, my love. 
+
+Ready to see yourself through my eyes?...`;
+
+        const introScreen = document.getElementById('intro-screen');
+        const letterScreen = document.getElementById('letter-screen');
+        const videoScreen = document.getElementById('video-screen');
+        const textContainer = document.getElementById('typewriter-text');
+        const cursor = document.getElementById('cursor');
+        const video = document.getElementById('editVideo');
+
+        let i = 0;
+        const typingSpeed = 50; 
+
+        function startExperience() {
+            introScreen.classList.add('fade-out');
+            setTimeout(() => {
+                letterScreen.classList.add('fade-in');
+                setTimeout(typeWriter, 1200); 
+            }, 1500);
+        }
+
+        function typeWriter() {
+            if (i < loveLetter.length) {
+                textContainer.innerHTML += loveLetter.charAt(i);
+                i++;
+                
+                // Auto-scroll to the bottom as it types
+                letterScreen.scrollTop = letterScreen.scrollHeight;
+                
+                setTimeout(typeWriter, typingSpeed);
+            } else {
+                cursor.style.display = 'none'; 
+                setTimeout(() => {
+                    letterScreen.classList.remove('fade-in');
+                    letterScreen.classList.add('fade-out');
+                    setTimeout(() => {
+                        videoScreen.classList.add('fade-in');
+                        video.play(); 
+                    }, 2500);
+                }, 4000); // Gives him 4 seconds to read the final line
+            }
+        }
+    </script>
+</body>
+</html>
